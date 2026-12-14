@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07090d">
+  <title>ASCII Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">#</span> ASCII<span class="brand-light">STUDIO</span></div>
+      <div class="top-status"><span class="status-dot"></span> PERSONAL ASCII PROJECT</div>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">A LITTLE SOMETHING IN CODE</p>
+      <h1>Some things look better<br><span>in another language.</span></h1>
+      <p class="subtitle">A photograph, translated into characters.</p>
+    </section>
+
+    <section class="screen-card">
+      <div class="screen-top">
+        <div class="window-dots"><i></i><i></i><i></i></div>
+        <span class="screen-title">LIVE_RENDER.exe</span>
+        <span class="screen-state" id="screenState">STANDBY</span>
+      </div>
+      <div class="ascii-stage" id="asciiStage">
+        <canvas id="asciiCanvas" aria-label="Animated ASCII rendering of the selected photograph"></canvas>
+        <div class="stage-message" id="stageMessage">
+          <span class="prompt-symbol">&gt;_</span>
+          <span>PRESS START TO BEGIN</span>
+        </div>
+      </div>
+      <div class="screen-bottom">
+        <span id="renderInfo">AWAITING INITIALIZATION</span>
+        <span>CHARACTER RENDER ENGINE</span>
+      </div>
+    </section>
+
+    <div class="start-row">
+      <button id="startButton" class="start-button" type="button">
+        <span class="play-icon">▶</span>
+        <span id="buttonText">START ANIMATION</span>
+      </button>
+      <p class="start-hint">One image. Thousands of characters.</p>
+    </div>
+
+    <section class="code-section" id="codeSection">
+      <div class="code-heading">
+        <div class="code-file">
+          <span class="file-icon">&lt;/&gt;</span>
+          <div><strong>ascii_eyes.js</strong><small>THE RENDERING PROCESS</small></div>
+        </div>
+        <button class="minimize-button" id="minimizeButton" type="button" aria-expanded="true">
+          <span id="minimizeLabel">MINIMIZE CODE</span><span class="chevron">⌃</span>
+        </button>
+      </div>
+      <div class="code-body" id="codeBody">
+        <div class="line-numbers" aria-hidden="true">01<br>02<br>03<br>04<br>05<br>06<br>07<br>08<br>09<br>10<br>11<br>12<br>13<br>14<br>15<br>16</div>
+        <pre><code><span class="comment">// The actual image-to-character conversion</span>
+<span class="keyword">const</span> ramp = <span class="string">"@%#*+=-:. "</span>;
+<span class="keyword">const</span> columns = <span class="number">150</span>;
+
+<span class="keyword">function</span> <span class="function">makeCharacterGrid</span>() {
+  <span class="keyword">const</span> sample = createSampleCanvas(columns);
+  <span class="keyword">const</span> pixels = readImagePixels(sample);
+  <span class="keyword">const</span> grid = [];
+
+  <span class="keyword">for</span> (<span class="keyword">const</span> pixelRow <span class="keyword">of</span> pixels) {
+    <span class="keyword">let</span> line = <span class="string">""</span>;
+    <span class="keyword">for</span> (<span class="keyword">const</span> pixel <span class="keyword">of</span> pixelRow) {
+      <span class="keyword">const</span> light = getBrightness(pixel);
+      line += ramp[mapBrightness(light)];
+    }
+    grid.push(line);
+  }
+  <span class="keyword">return</span> grid;
+}
+
+<span class="comment">// Reveal each row with requestAnimationFrame().</span>
+<span class="function">startAnimation</span>();</code></pre>
+      </div>
+      <div class="code-footer" id="codeFooter">
+        <span><b>●</b> LOCAL RENDERER</span>
+        <span>NO UPLOAD · NO ACCOUNT · JUST CODE</span>
+      </div>
+    </section>
+
+    <footer>MADE WITH CHARACTERS <span>·</span> BUILT FOR THE MOMENT</footer>
+  </main>
+  <img id="sourceImage" src="media.jpg" alt="" hidden>
+  <script src="script.js"></script>
+</body>
+</html>
