@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07090d">
+  <title>ASCII Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="eyebrow">ASCII STUDIO <span> / </span> LIVE CHARACTER RENDER</div>
+      <div class="dimensions" id="dimensions">PREPARING DISPLAY</div>
+    </header>
+
+    <section class="stage-wrap" aria-label="ASCII image output">
+      <div class="stage" id="stage">
+        <pre id="ascii" aria-live="off">INITIALIZING ASCII ENGINE...</pre>
+        <div class="stage-mark">D</div>
+        <div class="hidden-letters" aria-hidden="true"><span>D</span><span>a</span><span>d</span><span>u</span><span>a</span><span>n</span><span>a</span></div>
+        <div class="scanline"></div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <button id="runButton" class="primary" disabled>▶ RUN AGAIN</button>
+      <button id="replayButton" class="secondary" disabled>↻ REPLAY</button>
+      <div class="progress-wrap">
+        <div class="progress-track"><div id="progressBar"></div></div>
+        <span id="progressText">0%</span>
+      </div>
+    </section>
+
+    <section class="editor">
+      <div class="editor-head">
+        <div class="file-label"><span class="js-icon">JS</span><strong>script.js</strong></div>
+        <div class="execution"><i></i><span id="status">LOADING SOURCE</span></div>
+      </div>
+      <pre class="code" id="code"><code>Loading source code...</code></pre>
+      <div class="phase" id="phase">// PHASE: INITIALIZING</div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
